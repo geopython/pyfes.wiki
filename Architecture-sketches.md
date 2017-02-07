@@ -72,13 +72,13 @@ And the Operator types:
 - PropertyIsLessThan
 - ... all FES operators for filters
 
-Each operator accepts a number of Expression types as parameter with the notable exception of the logic operators accept, which accept other operators as parameters.
+Each operator accepts a number of Expression types as parameter with the notable exception of the logic operators, which accept other operators as parameters.
 
 Expression types are mostly string-based, but it would be nice if there were some sort of validation mechanism enforced whenever some of attribute was changed. For example, when a ValueReference is created, it would be interesting to validate its value following the naming rules for GML. This behavior should be defined at initialization time, like in the following example:
 
 ```python
 >>> from pyfes.expression import ValueReference
->> vr1 = ValueReference("my_value", validate_gml=True, validate_xpath=False)
+>> vr1 = ValueReference("my_value", validators=[validate_gml, validate_xpath])
 ``` 
 
 For the Literal type, it would be interesting to accept a set of known types automatically, instead of only strings. For example, it would be nice to create a Literal with a `datetime` instance and have its `type_` property automatically detected as a `xs:datetime`.
@@ -95,6 +95,7 @@ This type of validation behavior will probably be easier to implement by using p
 >>>
 >>> from pyfes.expression import Literal
 >>> vr2 = Literal(-1, validators=[positive_validator])
+AttributeError  # validation failed 
 ```
 
 pyfes types will typically be created by parsers when parsing data. As such, their API can be verbose. In addition to this, initialization options will be set on the parser objects and then used when parsing. In the previous example, a more realistic use case would be to set the validators on the parser object and then have it validate Literals when parsing. Something like:
@@ -110,7 +111,7 @@ Even if the main way to create pyfes types is by using the parsers, it shall sti
 
 ## serializers
 
-Serializers take care of converting from pyfes types back to textual representation. In a similar way to the parsers, there shall be tow types of serializers:
+Serializers take care of converting from pyfes types back to textual representation. In a similar way to the parsers, there shall be two types of serializers:
 
 - filter serializers
 - query serializers
