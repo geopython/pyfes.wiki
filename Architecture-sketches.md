@@ -13,12 +13,12 @@ Parsers convert text based formats, such as XML, into pyfes types. There shall b
 
 - filter parsers - these are used for parsing just the filter part of a query (selection clause). This type of parser implements support for a single filter language. Example: `FesFilterParser`, `OgcCqlParser`
 
-- query parsers - these are used for parsing whole query expressions. Query parsers have to deal with the projection, selection and sorting clauses of a query. This type of parser implements support for a single encoding of a query. Example: `FesXmlParser`, `FesKvpParser`, `JsonParser`. These parsers also use the filter parsers. As such an expression parser may be associated with multiple filter parsers. Example: The `FesKvpParser` can be used together with the `FesFilterParser` or the `OgcCqlParser`, depending on the filter language in use.
+- query parsers - these are used for parsing whole query expressions. Query parsers have to deal with the projection, selection and sorting clauses of a query. This type of parser implements support for a single encoding of a query. Example: `FesXmlParser`, `FesKvpParser`, `JsonParser`. These parsers also use the filter parsers. As such a query parser may be associated with multiple filter parsers. Example: The `FesKvpParser` can be used together with the `FesFilterParser` or the `OgcCqlParser`, depending on the filter language in use.
 
 Each parser should specialize in a single format and also a single version of the FES standard. Each parser is implemented as a class with at least:
 
 - a `version` attribute specifying which version of FES it can understand;
-- a `parser_type` attribute specifying which type of parser it is (expression or filter);
+- a `parser_type` attribute specifying which type of parser it is (query or filter);
 - a `parse(data)` method;
 - query parsers also have a `filter_parsers` attribute, which should provide a list of the filter parsers that are used by the parser
 
@@ -27,7 +27,8 @@ The API for using a query parser should be something like:
 ```python
 >>> from pyfes.fes20.queryparsers import FesXmlParser 
 >>> qp1 = FesXmlParser(etree_parser=None)
->>> qp1.version = 'fes_v2.0.0'
+>>> qp1.version
+'fes_v2.0.0'
 >>> qp1.parser_type
 'QUERY_PARSER'
 >>> qp1.filter_parsers
@@ -40,7 +41,8 @@ The API for a filter parser should be something like:
 ```python
 >>> from pyfes.fes20.filterparsers import FesFilterParser
 >>> fp1 = FesFilterParser(etree_parser=None)
->>> fp1.version = 'fes_v2.0.0'
+>>> fp1.version
+'fes_v2.0.0'
 >>> fp1.parser_type
 'FILTER_PARSER'
 >>> filter_ = fp1.parse(data)
