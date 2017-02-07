@@ -6,6 +6,12 @@ There shall be the following entities in pyfes:
 - **pyfes types** - Representation of the various types used in FES
 - **serializers** - That encode the fes types back into text based representations
 
+In addition, there shall be additional helper functions for parsing and serializing from/to FES textual representations. These should simplify usage for external clients.
+
+Lastly, there will be a mechanism for:
+
+- registering custom 
+
 
 ## parsers
 
