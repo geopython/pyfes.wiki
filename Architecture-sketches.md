@@ -50,7 +50,7 @@ The API for a filter parser should be something like:
 
 Each parser object may accept some individual initialization options. In the previous examples, both parsers accept an `etree_parser` as an initialization parameter. This could be used to reuse previously instantiated (and configured) parsers for XML format. Other parsers may specify different initialization parameters, as appropriate.
 
-The main interaction that clients will have with parsers will however be mediated by two functions: `parse_expression()` and `parse_filter`. These functions should hide individual parser instances and provide a single point of entry for parsing each type of request (query or filter). They may have a usage like the following:
+The main interaction that clients will have with parsers will however be mediated by two functions: `parse_expression()` and `parse_filter()`. These functions should hide individual parser instances and provide a single point of entry for parsing each type of request (query or filter). They may have a usage like the following:
 
 ```python
 >>> from pyfes import parsers
