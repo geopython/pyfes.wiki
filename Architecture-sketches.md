@@ -10,7 +10,8 @@ In addition, there shall be additional helper functions for parsing and serializ
 
 Lastly, there will be a mechanism for:
 
-- registering custom 
+- Registering custom `fes:function` expressions
+- Creating `FilterCapabilities` elements
 
 
 ## parsers
